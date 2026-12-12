@@ -1,0 +1,16 @@
+# Secrets (Wi-Fi & Telegram Bot credentials)
+pawpal_main/secrets.h
+
+# Arduino build artifacts
+build/
+
+# Large local training dataset & exported Edge Impulse zip
+dataset/
+*.zip
+
+# Local machine launcher & temp files
+Launch_Arduino_IDE.bat
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
