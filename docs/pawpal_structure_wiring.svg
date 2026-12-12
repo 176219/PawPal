@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1360" viewBox="0 0 2000 1360" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="2000" height="1360" fill="#F8FAFC"/>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+  </pattern>
+  <rect width="2000" height="1360" fill="url(#grid)"/>
+
+  <!-- Title Banner -->
+  <rect x="30" y="20" width="1940" height="82" rx="14" fill="#0F172A" filter="url(#shadow)"/>
+  <text x="65" y="56" fill="#FFFFFF" font-size="28" font-weight="700">PawPal — Final Feeder Structure, Powerbank Circuit &amp; Wire-Length Map</text>
+  <text x="65" y="84" fill="#94A3B8" font-size="16">Physical placement + estimated wire lengths (cm) from the central Electronics Bay · Dual-Port 5V Powerbank (No Extra Power Parts Needed!)</text>
+
+  <!-- Feeder Stand / Enclosure Outline -->
+  <rect x="60" y="130" width="930" height="960" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" stroke-dasharray="10,6" filter="url(#shadow)"/>
+  <rect x="85" y="145" width="380" height="32" rx="8" fill="#334155"/>
+  <text x="275" y="166" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">DIY FEEDER STRUCTURE (~40 cm TALL × 35 cm WIDE)</text>
+
+  <!-- 1. Kibble Container (Top-Left) -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="210" width="320" height="250" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+    <!-- Lid -->
+    <rect x="115" y="195" width="350" height="30" rx="8" fill="#92400E"/>
+    <text x="290" y="216" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">CONTAINER LID (HC-SR04 FACING DOWN)</text>
+    <!-- HC-SR04 inside lid -->
+    <rect x="215" y="228" width="150" height="44" rx="6" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/>
+    <circle cx="255" cy="250" r="12" fill="#CBD5E1"/>
+    <circle cx="325" cy="250" r="12" fill="#CBD5E1"/>
+    <text x="290" y="294" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="800">HC-SR04 Ultrasonic</text>
+    <text x="290" y="313" text-anchor="middle" fill="#475569" font-size="12">4 wires: 5V, GND, P25, P26</text>
+    <!-- Kibble dots -->
+    <text x="290" y="385" text-anchor="middle" fill="#B45309" font-size="18" font-weight="800">DRY KIBBLE HOPPER</text>
+    <text x="290" y="408" text-anchor="middle" fill="#92400E" font-size="13">(Cereal Dispenser / Cut Bottle)</text>
+  </g>
+
+  <!-- 2. Food Chute & SG90 Servo Gate (Middle-Left) -->
+  <g filter="url(#shadow)">
+    <polygon points="210,460 370,460 340,610 180,610" fill="#E2E8F0" stroke="#475569" stroke-width="3"/>
+    <text x="275" y="518" text-anchor="middle" fill="#334155" font-size="14" font-weight="800">PVC / BOTTLE</text>
+    <text x="275" y="538" text-anchor="middle" fill="#334155" font-size="14" font-weight="800">FOOD CHUTE</text>
+    <!-- SG90 Servo on chute wall -->
+    <rect x="335" y="510" width="155" height="72" rx="10" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+    <text x="412" y="538" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">SG90 Servo</text>
+    <text x="412" y="556" text-anchor="middle" fill="#FEF3C7" font-size="12">+ Light Cardboard Flap</text>
+    <text x="412" y="573" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3 wires: 5V, GND, P18</text>
+  </g>
+
+  <!-- 3. ESP32-CAM Front Mount (Middle-Right of structure) -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="420" width="230" height="125" rx="12" fill="#0369A1" stroke="#0C4A6E" stroke-width="2.5"/>
+    <circle cx="755" cy="482" r="26" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="755" cy="482" r="11" fill="#1E293B"/>
+    <text x="655" y="454" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">ESP32-CAM-MB</text>
+    <text x="655" y="476" text-anchor="middle" fill="#BAE6FD" font-size="12">Front-facing window</text>
+    <text x="655" y="496" text-anchor="middle" fill="#BAE6FD" font-size="12">(Aimed at bowl area)</text>
+    <text x="655" y="524" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">U0T → P16 | GND → GND</text>
+  </g>
+
+  <!-- 4. Front Status Panel (LEDs + Buzzer) -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="575" width="230" height="86" rx="12" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
+    <circle cx="610" cy="618" r="14" fill="#22C55E" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="652" cy="618" r="14" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="700" cy="618" r="16" fill="#475569" stroke="#F472B6" stroke-width="2"/>
+    <text x="748" y="608" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Status</text>
+    <text x="748" y="626" text-anchor="middle" fill="#CBD5E1" font-size="12">Panel</text>
+    <text x="685" y="652" text-anchor="middle" fill="#94A3B8" font-size="11">P19 Grn · P23 Red · P27 Buz</text>
+  </g>
+
+  <!-- 5. Base Platform (Plywood / Acrylic) -->
+  <rect x="95" y="970" width="860" height="36" rx="6" fill="#78350F" stroke="#451A03" stroke-width="2.5"/>
+  <text x="525" y="994" text-anchor="middle" fill="#FEF3C7" font-size="15" font-weight="800">PLYWOOD / ACRYLIC BASE STAND (~35 cm × 25 cm)</text>
+
+  <!-- 6. Food Bowl + 5kg Load Cell + HX711 (Bottom-Left) -->
+  <g filter="url(#shadow)">
+    <!-- Food Bowl -->
+    <path d="M 150 790 H 370 L 345 860 H 175 Z" fill="#64748B" stroke="#334155" stroke-width="3"/>
+    <text x="260" y="832" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">FOOD BOWL</text>
+    <!-- Load Cell Bar underneath -->
+    <rect x="175" y="870" width="170" height="36" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+    <text x="260" y="893" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">5kg Load Cell Bar</text>
+    <!-- Spacers -->
+    <rect x="190" y="906" width="24" height="64" fill="#94A3B8" stroke="#475569" stroke-width="1.5"/>
+    <text x="260" y="938" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">1–2 cm spacer gap</text>
+    <text x="260" y="953" text-anchor="middle" fill="#475569" font-size="11">so bar can flex!</text>
+    <!-- HX711 Amp mounted right beside Load Cell -->
+    <rect x="370" y="860" width="170" height="86" rx="10" fill="#047857" stroke="#064E3B" stroke-width="2.5"/>
+    <text x="455" y="888" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">HX711 Amp</text>
+    <text x="455" y="907" text-anchor="middle" fill="#D1FAE5" font-size="12">Keep close to Load Cell!</text>
+    <text x="455" y="928" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3.3V, GND, P32, P33</text>
+  </g>
+  <line x1="345" y1="888" x2="370" y2="888" stroke="#16A34A" stroke-width="4"/>
+
+  <!-- 7. Water Bowl + Water Sensor (Bottom-Right) -->
+  <g filter="url(#shadow)">
+    <path d="M 650 815 H 890 L 865 968 H 675 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+    <rect x="678" y="875" width="184" height="88" rx="4" fill="#38BDF8" opacity="0.55"/>
+    <text x="770" y="928" text-anchor="middle" fill="#0C4A6E" font-size="16" font-weight="800">WATER BOWL</text>
+    <!-- Water Sensor clipped to rim -->
+    <rect x="655" y="790" width="44" height="95" rx="6" fill="#0E7490" stroke="#155E75" stroke-width="2"/>
+    <text x="677" y="820" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">WTR</text>
+    <text x="677" y="838" text-anchor="middle" fill="#BAE6FD" font-size="10">3.3V</text>
+    <text x="677" y="852" text-anchor="middle" fill="#BAE6FD" font-size="10">GND</text>
+    <text x="677" y="866" text-anchor="middle" fill="#BAE6FD" font-size="10">P34</text>
+    <text x="780" y="802" text-anchor="middle" fill="#155E75" font-size="12" font-weight="700">Keep top pins DRY!</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1130" y="145" width="810" height="580" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <rect x="1130" y="145" width="810" height="52" rx="14" fill="#0F172A"/>
+    <text x="1154" y="178" fill="#FFFFFF" font-size="20" font-weight="800">CENTRAL ELECTRONICS BAY (Back / Side Dry Box)</text>
+  </g>
+
+  <!-- Breadboard + NodeMCU ESP-32S (LEFT side of bay so wires connect cleanly without crossing Powerbank!) -->
+  <g filter="url(#shadow)">
+    <rect x="1160" y="223" width="395" height="465" rx="14" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/>
+    <text x="1357" y="253" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="800">BREADBOARD + NODEMCU ESP-32S</text>
+    <!-- Power Rails Summary -->
+    <rect x="1180" y="269" width="355" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="1357" y="293" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="800">TOP RAIL: +5V (from NodeMCU Pin #1)</text>
+    <text x="1357" y="315" text-anchor="middle" fill="#7F1D1D" font-size="12">Feeds: SG90 Servo · HC-SR04 Ultrasonic</text>
+    <text x="1357" y="333" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">GND: Common Ground (Bridged Top ↔ Bottom)</text>
+
+    <rect x="1180" y="355" width="355" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="1357" y="379" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="800">BOTTOM RAIL: +3.3V (NodeMCU Pin #19)</text>
+    <text x="1357" y="401" text-anchor="middle" fill="#7C2D12" font-size="12">Feeds: HX711 Amp · Water Level Sensor</text>
+
+    <!-- Pin Hub Summary -->
+    <rect x="1180" y="429" width="355" height="236" rx="10" fill="#1E293B"/>
+    <text x="1357" y="457" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">SIGNAL PIN HUB (38-Pin P-Labels)</text>
+    <text x="1198" y="487" fill="#38BDF8" font-size="13" font-weight="700">• P16 (RX2)  ← ESP32-CAM U0T (TX)</text>
+    <text x="1198" y="513" fill="#FBBF24" font-size="13" font-weight="700">• P18        → SG90 Servo Signal</text>
+    <text x="1198" y="539" fill="#4ADE80" font-size="13" font-weight="700">• P19 / P23  → Green LED / Red LED (220Ω)</text>
+    <text x="1198" y="565" fill="#F472B6" font-size="13" font-weight="700">• P27        → Active Buzzer (+)</text>
+    <text x="1198" y="591" fill="#60A5FA" font-size="13" font-weight="700">• P25 / P26  → HC-SR04 TRIG / ECHO</text>
+    <text x="1198" y="617" fill="#34D399" font-size="13" font-weight="700">• P32 / P33  → HX711 DT / SCK</text>
+    <text x="1198" y="643" fill="#22D3EE" font-size="13" font-weight="700">• P34 (ADC1) ← Water Level Sensor (S)</text>
+  </g>
+
+  <!-- Dual-Port 5V Powerbank (RIGHT side of bay) -->
+  <g filter="url(#shadow)">
+    <rect x="1585" y="223" width="325" height="190" rx="14" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+    <text x="1747" y="255" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">5V 2A–3A POWERBANK</text>
+    <text x="1747" y="277" text-anchor="middle" fill="#4ADE80" font-size="13" font-weight="700">NO EXTRA PARTS NEEDED!</text>
+    <rect x="1606" y="297" width="283" height="44" rx="8" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+    <text x="1747" y="324" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Port 1 → USB-C → NodeMCU ESP-32S</text>
+    <rect x="1606" y="351" width="283" height="44" rx="8" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+    <text x="1747" y="378" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Port 2 → Micro-USB → ESP32-CAM-MB</text>
+  </g>
+
+  <!-- Powerbank Note Box -->
+  <rect x="1585" y="435" width="325" height="252" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1747" y="465" text-anchor="middle" fill="#065F46" font-size="15" font-weight="800">POWERBANK WIRING NOTES</text>
+  <text x="1602" y="495" fill="#064E3B" font-size="13" font-weight="600">1. Dual-port powerbank isolates</text>
+  <text x="1618" y="513" fill="#064E3B" font-size="13" font-weight="600">ESP32-CAM from SG90 servo!</text>
+  <text x="1602" y="543" fill="#064E3B" font-size="13" font-weight="600">2. Both ESP32s draw ~300–450mA,</text>
+  <text x="1618" y="561" fill="#064E3B" font-size="13" font-weight="600">preventing powerbank auto-off.</text>
+  <text x="1602" y="591" fill="#064E3B" font-size="13" font-weight="600">3. Still add 1 black GND wire</text>
+  <text x="1618" y="609" fill="#064E3B" font-size="13" font-weight="600">between ESP32-CAM &amp; NodeMCU</text>
+  <text x="1618" y="627" fill="#064E3B" font-size="13" font-weight="600">for clean UART serial signals.</text>
+  <text x="1602" y="659" fill="#047857" font-size="13" font-weight="800">4. Keep electronics bay DRY!</text>
+
+  <polyline points="365,250 1045,250 1045,290 1160,290" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="365,250 1045,250 1045,290 1160,290" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="365" cy="250" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="290" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="645.7" y="237" width="228.6" height="26" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="760" y="255" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">HC-SR04: 25–35 cm (4 wires)</text>
+  <polyline points="800,480 1160,480" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="800,480 1160,480" fill="none" stroke="#0284C7" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="800" cy="480" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="480" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="823.4" y="437" width="283.2" height="26" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+  <text x="965" y="455" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">CAM UART: 15–25 cm (2 wires + USB)</text>
+  <polyline points="490,546 545,546 545,370 1075,370 1075,515 1160,515" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="490,546 545,546 545,370 1075,370 1075,515 1160,515" fill="none" stroke="#D97706" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="490" cy="546" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="515" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="634.0" y="357" width="252.0" height="26" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <text x="760" y="375" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">SG90 Servo: 15–20 cm (3 wires)</text>
+  <polyline points="800,618 1055,618 1055,555 1160,555" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="800,618 1055,618 1055,555 1160,555" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="800" cy="618" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="555" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="811.8" y="605" width="236.4" height="26" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <text x="930" y="623" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">LEDs/Buz: 10–15 cm (4 wires)</text>
+  <polyline points="540,903 620,903 620,720 1085,720 1085,605 1160,605" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="540,903 620,903 620,720 1085,720 1085,605 1160,605" fill="none" stroke="#059669" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="540" cy="903" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="605" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="743.5" y="707" width="213.0" height="26" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="850" y="725" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">HX711: 20–30 cm (4 wires)</text>
+  <polyline points="677,790 677,760 1105,760 1105,645 1160,645" fill="none" stroke="#F8FAFC" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="677,790 677,760 1105,760 1105,645 1160,645" fill="none" stroke="#0891B2" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="677" cy="790" r="5.5" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="1160" cy="645" r="5.5" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="781.2" y="747" width="267.6" height="26" rx="6" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/>
+  <text x="915" y="765" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">Water Sensor: 25–35 cm (3 wires)</text>
+  <g filter="url(#shadow)">
+    <rect x="1130" y="760" width="810" height="330" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+    <rect x="1130" y="760" width="810" height="44" rx="12" fill="#334155"/>
+    <text x="1152" y="789" fill="#FFFFFF" font-size="17" font-weight="800">ESTIMATED WIRE LENGTHS FOR STRUCTURE BUILD</text>
+  </g>
+
+  <rect x="1142" y="808" width="786" height="30" rx="6" fill="#E2E8F0"/>
+  <text x="1152" y="828" fill="#0F172A" font-size="13" font-weight="800">Component</text>
+  <text x="1365" y="828" fill="#0F172A" font-size="13" font-weight="800">Wires</text>
+  <text x="1545" y="828" fill="#0F172A" font-size="13" font-weight="800">Est. Length</text>
+  <text x="1648" y="828" fill="#0F172A" font-size="12" font-weight="800">Routing Tip</text>
+  <text x="1152" y="866" fill="#334155" font-size="13" font-weight="600">HC-SR04 (Container Lid)</text>
+  <text x="1365" y="866" fill="#334155" font-size="13" font-weight="600">4 (5V,GND,P25,P26)</text>
+  <text x="1545" y="866" fill="#B45309" font-size="13" font-weight="800">25 – 35 cm</text>
+  <text x="1648" y="866" fill="#334155" font-size="12" font-weight="600">Leave slack so lid can open to refill kibble</text>
+  <rect x="1142" y="884" width="786" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="1152" y="904" fill="#334155" font-size="13" font-weight="600">SG90 Servo (Food Chute)</text>
+  <text x="1365" y="904" fill="#334155" font-size="13" font-weight="600">3 (5V,GND,P18)</text>
+  <text x="1545" y="904" fill="#B45309" font-size="13" font-weight="800">15 – 20 cm</text>
+  <text x="1648" y="904" fill="#334155" font-size="12" font-weight="600">Keep clear of moving chute flap</text>
+  <text x="1152" y="942" fill="#334155" font-size="13" font-weight="600">ESP32-CAM (Front Mount)</text>
+  <text x="1365" y="942" fill="#334155" font-size="13" font-weight="600">2 (U0T→P16, GND)+USB</text>
+  <text x="1545" y="942" fill="#B45309" font-size="13" font-weight="800">15 – 25 cm</text>
+  <text x="1648" y="942" fill="#334155" font-size="12" font-weight="600">Aim 25–40 cm in front of food bowl</text>
+  <rect x="1142" y="960" width="786" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="1152" y="980" fill="#334155" font-size="13" font-weight="600">HX711 + Load Cell (Bowl)</text>
+  <text x="1365" y="980" fill="#334155" font-size="13" font-weight="600">4 (3V3,GND,P32,P33)</text>
+  <text x="1545" y="980" fill="#B45309" font-size="13" font-weight="800">20 – 30 cm</text>
+  <text x="1648" y="980" fill="#334155" font-size="12" font-weight="600">Mount HX711 right beside load cell</text>
+  <text x="1152" y="1018" fill="#334155" font-size="13" font-weight="600">Water Sensor (Water Bowl)</text>
+  <text x="1365" y="1018" fill="#334155" font-size="13" font-weight="600">3 (3V3,GND,P34)</text>
+  <text x="1545" y="1018" fill="#B45309" font-size="13" font-weight="800">25 – 35 cm</text>
+  <text x="1648" y="1018" fill="#334155" font-size="12" font-weight="600">Route above bowl rim; seal top pins with hot glue</text>
+  <rect x="1142" y="1036" width="786" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="1152" y="1056" fill="#334155" font-size="13" font-weight="600">LEDs + Active Buzzer</text>
+  <text x="1365" y="1056" fill="#334155" font-size="13" font-weight="600">4 (P19,P23,P27,GND)</text>
+  <text x="1545" y="1056" fill="#B45309" font-size="13" font-weight="800">10 – 15 cm</text>
+  <text x="1648" y="1056" fill="#334155" font-size="12" font-weight="600">Mount on front panel near electronics bay</text>
+  <rect x="30" y="1125" width="1940" height="195" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="60" y="1162" fill="#92400E" font-size="19" font-weight="800">STRUCTURAL WIRING &amp; JUMPER EXTENSION TIPS (STANDARD JUMPER WIRES ARE 20 cm EACH):</text>
+  <text x="60" y="1194" fill="#78350F" font-size="15" font-weight="600">• For 25–35 cm runs (HC-SR04 lid, Water bowl, HX711), chain two 20 cm jumper wires together (M-F + M-F) and wrap the joint with electrical tape or hot glue so it never pulls loose.</text>
+  <text x="60" y="1224" fill="#78350F" font-size="15" font-weight="600">• Mount the Electronics Bay (Breadboard + NodeMCU + Powerbank) in the MIDDLE-BACK of the feeder stand — this minimizes wire lengths to ALL 6 zones!</text>
+  <text x="60" y="1254" fill="#78350F" font-size="15" font-weight="600">• 5kg Load Cell Mounting: Screw the FIXED end (opposite the arrow) to the plywood base with a 1–2 cm spacer, and mount the food bowl platform to the FREE end (arrow pointing DOWN).</text>
+  <text x="60" y="1284" fill="#78350F" font-size="15" font-weight="600">• Tape/zip-tie wire bundles neatly along the frame so kibble, water splashes, and the moving SG90 chute flap never snag a wire.</text>
+
+</svg>
