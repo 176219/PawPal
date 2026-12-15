@@ -25,11 +25,11 @@
   <text x="172" y="150" fill="#DC2626" font-size="15" font-weight="800">TOP BREADBOARD +5V RAIL (RED) — External 5V 3A Adapter (+)</text>
   <text x="172" y="220" fill="#0F172A" font-size="14" font-weight="800">TOP BREADBOARD GND RAIL (BLACK/BLUE) — Common Ground (-)</text>
   <g filter="url(#shadow)">
-    <rect x="40" y="128" width="108" height="96" rx="10" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2.5"/>
-    <text x="94" y="158" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">5V 3A</text>
-    <text x="94" y="177" text-anchor="middle" fill="#FEE2E2" font-size="12" font-weight="700">Adapter</text>
-    <text x="94" y="196" text-anchor="middle" fill="#FECACA" font-size="11">Barrel Jack</text>
-    <text x="94" y="213" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">(+5V / GND)</text>
+    <rect x="40" y="128" width="108" height="96" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
+    <text x="94" y="156" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">5V 2A–3A</text>
+    <text x="94" y="175" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="700">Powerbank</text>
+    <text x="94" y="194" text-anchor="middle" fill="#CBD5E1" font-size="11">Port 1 → USB-C</text>
+    <text x="94" y="211" text-anchor="middle" fill="#CBD5E1" font-size="11">Port 2 → CAM</text>
   </g>
 
   <polyline points="148,160 160,160" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
@@ -41,19 +41,17 @@
   <circle cx="148" cy="200" r="5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/>
   <circle cx="160" cy="200" r="5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/>
   <g filter="url(#shadow)">
-    <rect x="910" y="136" width="165" height="78" rx="10" fill="#1E3A8A" stroke="#0F172A" stroke-width="2"/>
-    <rect x="1045" y="136" width="30" height="78" rx="6" fill="#93C5FD"/>
-    <text x="978" y="166" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">1000µF 16V Cap</text>
-    <text x="978" y="185" text-anchor="middle" fill="#BFDBFE" font-size="12">+ long leg → +5V</text>
-    <text x="978" y="202" text-anchor="middle" fill="#BFDBFE" font-size="12">- stripe → GND</text>
-    <text x="1060" y="182" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="800">-</text>
+    <rect x="875" y="136" width="215" height="78" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="982" y="162" text-anchor="middle" fill="#065F46" font-size="13" font-weight="800">POWERBANK READY!</text>
+    <text x="982" y="182" text-anchor="middle" fill="#064E3B" font-size="12">NodeMCU Pin #1 (5V) feeds</text>
+    <text x="982" y="199" text-anchor="middle" fill="#064E3B" font-size="12">Top +5V rail (no cap needed)</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="1125" y="134" width="915" height="82" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
     <text x="1145" y="160" fill="#991B1B" font-size="15" font-weight="800">CONNECT THESE 5V MODULES TO TOP +5V (RED) &amp; TOP GND (BLACK) RAILS:</text>
-    <text x="1145" y="184" fill="#0F172A" font-size="14" font-weight="700">• SG90 Servo (Red → +5V, Brown → GND)       • ESP32-CAM (5V → +5V, GND → GND)</text>
-    <text x="1145" y="205" fill="#0F172A" font-size="14" font-weight="700">• I2C 16x2 LCD (VCC → +5V, GND → GND)       • HC-SR04 Ultrasonic (VCC → +5V, GND → GND)</text>
+    <text x="1145" y="184" fill="#0F172A" font-size="14" font-weight="700">• Cat SG90 &amp; Dog SG90 (Red → +5V, Brown → GND)  • HC-SR04 (VCC → +5V, GND → GND)</text>
+    <text x="1145" y="205" fill="#0F172A" font-size="14" font-weight="700">• ESP32-CAM-MB powered via Powerbank USB Port 2 (add 1 GND wire to NodeMCU GND)</text>
   </g>
 
   <rect x="140" y="1105" width="1940" height="102" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2" filter="url(#shadow)"/>
@@ -64,7 +62,7 @@
   <g filter="url(#shadow)">
     <rect x="1125" y="1114" width="915" height="82" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
     <text x="1145" y="1140" fill="#9A3412" font-size="15" font-weight="800">CONNECT THESE 3.3V &amp; GND PARTS TO BOTTOM RAILS:</text>
-    <text x="1145" y="1164" fill="#0F172A" font-size="14" font-weight="700">• HX711 Load Cell Amp (VCC → +3.3V, GND → GND)   • Water Level Sensor (+ → +3.3V, - → GND)</text>
+    <text x="1145" y="1164" fill="#0F172A" font-size="14" font-weight="700">• Water Level Sensor (+ → +3.3V, - → GND, S → Top #15 P34)</text>
     <text x="1145" y="1185" fill="#0F172A" font-size="14" font-weight="700">• GND Only (- legs): Green LED (-) · Red LED (-) · Active Buzzer (-)  →  Any GND rail hole</text>
   </g>
 
@@ -156,65 +154,58 @@
   <rect x="796" y="540" width="56" height="24" rx="5" fill="#334155"/>
   <text x="824" y="557" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P12</text>
   <text x="824" y="508" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#7</text>
-  <circle cx="915" cy="528" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
-  <rect x="887" y="540" width="56" height="24" rx="5" fill="#334155"/>
-  <text x="915" y="557" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P14</text>
-  <text x="915" y="508" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#8</text>
+  <circle cx="915" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
+  <rect x="887" y="540" width="56" height="24" rx="5" fill="#EA580C"/>
+  <text x="915" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P14</text>
+  <text x="915" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#8</text>
+  <line x1="915" y1="492" x2="915" y2="329" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="915" cy="492" r="4.5" fill="#EA580C"/>
+  <rect x="847.0" y="265" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="847.0" y="265" width="136" height="22" rx="8" fill="#EA580C"/>
+  <text x="915" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #8 (P14)</text>
+  <text x="915" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Dog SG90 Servo</text>
+  <text x="915" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">SIG (Orange)</text>
   <circle cx="1006" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
   <rect x="978" y="540" width="56" height="24" rx="5" fill="#BE185D"/>
   <text x="1006" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P27</text>
   <text x="1006" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#9</text>
-  <line x1="1006" y1="492" x2="1006" y2="329" stroke="#BE185D" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1006" y1="492" x2="1006" y2="424" stroke="#BE185D" stroke-width="4" stroke-linecap="round"/>
   <circle cx="1006" cy="492" r="4.5" fill="#BE185D"/>
-  <rect x="938.0" y="265" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#BE185D" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="938.0" y="265" width="136" height="22" rx="8" fill="#BE185D"/>
-  <text x="1006" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #9 (P27)</text>
-  <text x="1006" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Buzzer (+)</text>
-  <text x="1006" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Active 5V</text>
+  <rect x="938.0" y="360" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#BE185D" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="938.0" y="360" width="136" height="22" rx="8" fill="#BE185D"/>
+  <text x="1006" y="376" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #9 (P27)</text>
+  <text x="1006" y="401" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Buzzer (+)</text>
+  <text x="1006" y="417" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Active 5V</text>
   <circle cx="1097" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
   <rect x="1069" y="540" width="56" height="24" rx="5" fill="#4F46E5"/>
   <text x="1097" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P26</text>
   <text x="1097" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#10</text>
-  <line x1="1097" y1="492" x2="1097" y2="424" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1097" y1="492" x2="1097" y2="329" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
   <circle cx="1097" cy="492" r="4.5" fill="#4F46E5"/>
-  <rect x="1029.0" y="360" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1029.0" y="360" width="136" height="22" rx="8" fill="#4F46E5"/>
-  <text x="1097" y="376" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #10 (P26)</text>
-  <text x="1097" y="401" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HC-SR04</text>
-  <text x="1097" y="417" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">ECHO</text>
+  <rect x="1029.0" y="265" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1029.0" y="265" width="136" height="22" rx="8" fill="#4F46E5"/>
+  <text x="1097" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #10 (P26)</text>
+  <text x="1097" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HC-SR04 Front</text>
+  <text x="1097" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">ECHO</text>
   <circle cx="1188" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
   <rect x="1160" y="540" width="56" height="24" rx="5" fill="#2563EB"/>
   <text x="1188" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P25</text>
   <text x="1188" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#11</text>
-  <line x1="1188" y1="492" x2="1188" y2="329" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1188" y1="492" x2="1188" y2="424" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
   <circle cx="1188" cy="492" r="4.5" fill="#2563EB"/>
-  <rect x="1120.0" y="265" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1120.0" y="265" width="136" height="22" rx="8" fill="#2563EB"/>
-  <text x="1188" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #11 (P25)</text>
-  <text x="1188" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HC-SR04</text>
-  <text x="1188" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">TRIG</text>
-  <circle cx="1279" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
-  <rect x="1251" y="540" width="56" height="24" rx="5" fill="#10B981"/>
-  <text x="1279" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P33</text>
-  <text x="1279" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#12</text>
-  <line x1="1279" y1="492" x2="1279" y2="424" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="1279" cy="492" r="4.5" fill="#10B981"/>
-  <rect x="1211.0" y="360" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1211.0" y="360" width="136" height="22" rx="8" fill="#10B981"/>
-  <text x="1279" y="376" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #12 (P33)</text>
-  <text x="1279" y="401" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HX711</text>
-  <text x="1279" y="417" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">SCK</text>
-  <circle cx="1370" cy="528" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
-  <rect x="1342" y="540" width="56" height="24" rx="5" fill="#059669"/>
-  <text x="1370" y="557" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P32</text>
-  <text x="1370" y="508" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#13</text>
-  <line x1="1370" y1="492" x2="1370" y2="329" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="1370" cy="492" r="4.5" fill="#059669"/>
-  <rect x="1302.0" y="265" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1302.0" y="265" width="136" height="22" rx="8" fill="#059669"/>
-  <text x="1370" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #13 (P32)</text>
-  <text x="1370" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HX711</text>
-  <text x="1370" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">DT (DOUT)</text>
+  <rect x="1120.0" y="360" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1120.0" y="360" width="136" height="22" rx="8" fill="#2563EB"/>
+  <text x="1188" y="376" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #11 (P25)</text>
+  <text x="1188" y="401" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">HC-SR04 Front</text>
+  <text x="1188" y="417" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">TRIG</text>
+  <circle cx="1279" cy="528" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
+  <rect x="1251" y="540" width="56" height="24" rx="5" fill="#334155"/>
+  <text x="1279" y="557" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P33</text>
+  <text x="1279" y="508" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#12</text>
+  <circle cx="1370" cy="528" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
+  <rect x="1342" y="540" width="56" height="24" rx="5" fill="#334155"/>
+  <text x="1370" y="557" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P32</text>
+  <text x="1370" y="508" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#13</text>
   <circle cx="1461" cy="528" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
   <rect x="1433" y="540" width="56" height="24" rx="5" fill="#334155"/>
   <text x="1461" y="557" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P35</text>
@@ -250,7 +241,7 @@
   <rect x="1848.0" y="265" width="136" height="22" rx="8" fill="#EA580C"/>
   <text x="1916" y="281" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #19 (3V3)</text>
   <text x="1916" y="306" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Bot +3.3V Rail</text>
-  <text x="1916" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Orange Wire</text>
+  <text x="1916" y="322" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Water Sensor</text>
   <circle cx="278" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
   <rect x="250" y="776" width="56" height="24" rx="5" fill="#334155"/>
   <text x="278" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">CLK</text>
@@ -290,17 +281,10 @@
   <text x="915" y="916" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #8 (P16)</text>
   <text x="915" y="941" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">ESP32-CAM</text>
   <text x="915" y="957" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">U0T (TX)</text>
-  <circle cx="1006" cy="812" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
-  <rect x="978" y="776" width="56" height="24" rx="5" fill="#0EA5E9"/>
-  <text x="1006" y="793" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P17</text>
-  <text x="1006" y="842" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#9</text>
-  <line x1="1006" y1="850" x2="1006" y2="995" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="1006" cy="850" r="4.5" fill="#0EA5E9"/>
-  <rect x="938.0" y="995" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="938.0" y="995" width="136" height="22" rx="8" fill="#0EA5E9"/>
-  <text x="1006" y="1011" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #9 (P17)</text>
-  <text x="1006" y="1036" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">ESP32-CAM</text>
-  <text x="1006" y="1052" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">U0R (opt)</text>
+  <circle cx="1006" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
+  <rect x="978" y="776" width="56" height="24" rx="5" fill="#334155"/>
+  <text x="1006" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P17</text>
+  <text x="1006" y="842" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#9</text>
   <circle cx="1097" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
   <rect x="1069" y="776" width="56" height="24" rx="5" fill="#334155"/>
   <text x="1097" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P5</text>
@@ -314,7 +298,7 @@
   <rect x="1120.0" y="900" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="3" filter="url(#shadow)"/>
   <rect x="1120.0" y="900" width="136" height="22" rx="8" fill="#D97706"/>
   <text x="1188" y="916" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #11 (P18)</text>
-  <text x="1188" y="941" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">SG90 Servo</text>
+  <text x="1188" y="941" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Cat SG90 Servo</text>
   <text x="1188" y="957" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">SIG (Orange)</text>
   <circle cx="1279" cy="812" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
   <rect x="1251" y="776" width="56" height="24" rx="5" fill="#16A34A"/>
@@ -336,17 +320,10 @@
   <text x="1370" y="916" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #13 (GND)</text>
   <text x="1370" y="941" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Bot GND Rail</text>
   <text x="1370" y="957" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Black Wire</text>
-  <circle cx="1461" cy="812" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
-  <rect x="1433" y="776" width="56" height="24" rx="5" fill="#7C3AED"/>
-  <text x="1461" y="793" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P21</text>
-  <text x="1461" y="842" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#14</text>
-  <line x1="1461" y1="850" x2="1461" y2="995" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="1461" cy="850" r="4.5" fill="#7C3AED"/>
-  <rect x="1393.0" y="995" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1393.0" y="995" width="136" height="22" rx="8" fill="#7C3AED"/>
-  <text x="1461" y="1011" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #14 (P21)</text>
-  <text x="1461" y="1036" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">I2C LCD</text>
-  <text x="1461" y="1052" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">SDA</text>
+  <circle cx="1461" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
+  <rect x="1433" y="776" width="56" height="24" rx="5" fill="#334155"/>
+  <text x="1461" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P21</text>
+  <text x="1461" y="842" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#14</text>
   <circle cx="1552" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
   <rect x="1524" y="776" width="56" height="24" rx="5" fill="#334155"/>
   <text x="1552" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">RX</text>
@@ -355,17 +332,10 @@
   <rect x="1615" y="776" width="56" height="24" rx="5" fill="#334155"/>
   <text x="1643" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">TX</text>
   <text x="1643" y="842" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#16</text>
-  <circle cx="1734" cy="812" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
-  <rect x="1706" y="776" width="56" height="24" rx="5" fill="#9333EA"/>
-  <text x="1734" y="793" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P22</text>
-  <text x="1734" y="842" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800">#17</text>
-  <line x1="1734" y1="850" x2="1734" y2="900" stroke="#9333EA" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="1734" cy="850" r="4.5" fill="#9333EA"/>
-  <rect x="1666.0" y="900" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#9333EA" stroke-width="3" filter="url(#shadow)"/>
-  <rect x="1666.0" y="900" width="136" height="22" rx="8" fill="#9333EA"/>
-  <text x="1734" y="916" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Pin #17 (P22)</text>
-  <text x="1734" y="941" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">I2C LCD</text>
-  <text x="1734" y="957" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">SCL</text>
+  <circle cx="1734" cy="812" r="7" fill="#64748B" stroke="#0F172A" stroke-width="2"/>
+  <rect x="1706" y="776" width="56" height="24" rx="5" fill="#334155"/>
+  <text x="1734" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">P22</text>
+  <text x="1734" y="842" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#17</text>
   <circle cx="1825" cy="812" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
   <rect x="1797" y="776" width="56" height="24" rx="5" fill="#DC2626"/>
   <text x="1825" y="793" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">P23</text>
@@ -381,8 +351,8 @@
   <rect x="1888" y="776" width="56" height="24" rx="5" fill="#334155"/>
   <text x="1916" y="793" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">GND</text>
   <text x="1916" y="842" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">#19</text>
-  <rect x="30" y="1235" width="2140" height="80" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
-  <text x="60" y="1268" fill="#92400E" font-size="18" font-weight="800">STEP 1 QUICK START (LCD ONLY — 4 WIRES, USB POWER ONLY):</text>
-  <text x="60" y="1297" fill="#78350F" font-size="16" font-weight="600">LCD VCC → Top #1 (5V)   |   LCD GND → Top #2 (GND)   |   LCD SDA → Bottom #14 (P21)   |   LCD SCL → Bottom #17 (P22)</text>
+  <rect x="30" y="1235" width="2140" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="60" y="1267" fill="#065F46" font-size="17" font-weight="800">PAWPAL v2 FINAL DUAL-HOPPER SUMMARY (NO LCD / NO LOAD CELL):</text>
+  <text x="60" y="1296" fill="#064E3B" font-size="15.5" font-weight="700">Cat Servo → Bot #11 (P18)  |  Dog Servo → Top #8 (P14)  |  Front HC-SR04 → Top #11/#10 (P25/P26)  |  Water → Top #15 (P34)  |  CAM TX → Bot #8 (P16)</text>
 
 </svg>

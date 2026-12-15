@@ -1,47 +1,99 @@
 /*
- * PawPal — Test 03: HX711 Load Cell Calibration
- * Board: ESP32 DevKit V1
- * Wiring:
- *   HX711 DT  -> GPIO 32
- *   HX711 SCK -> GPIO 33
- *   HX711 VCC -> 3.3V
- *   HX711 GND -> GND
+ * PawPal — ESP32-Safe HX711 Load Cell Tester & Calibrator
+ * (Uses explicit 2us clock pulses + interrupt protection to fix the
+ *  famous ESP32 240MHz HX711 shiftIn() timing/sleep bug!)
  *
- * How to calibrate:
- *   1. Put your EMPTY food bowl on the load cell.
- *   2. Open Serial Monitor (115200 baud) and type 't' to TARE (zero) the scale.
- *   3. Place a KNOWN weight in the bowl (e.g., 100g, or a phone whose weight you know).
- *   4. Type the weight in grams (e.g., '100') and press Enter.
- *   5. The sketch will calculate and print your CALIBRATION_FACTOR. Save that number!
+ * Wiring (NodeMCU ESP-32S 38-Pin):
+ *   HX711 VCC -> 3V3 (Top #19, Antenna corner)
+ *   HX711 GND -> GND (Bot #19, Antenna corner)
+ *   HX711 DT  -> P32 (Top #13, 7th pin from Antenna)
+ *   HX711 SCK -> P33 (Top #12, 8th pin from Antenna)
  */
 
-#include <HX711.h>
+const int PIN_DT  = 32;
+const int PIN_SCK = 33;
 
-const int HX711_DT_PIN  = 32;
-const int HX711_SCK_PIN = 33;
+long  tareOffset        = 0;
+float calibrationFactor = 420.0; // Default starting estimate for 5kg load cell
 
-HX711 scale;
-float calibrationFactor = 1.0; // Will be updated after you enter a known weight
-bool isCalibrated = false;
+// Bulletproof ESP32-safe 24-bit HX711 read (gain 128, channel A)
+long readHX711Raw() {
+  // Wait until HX711 pulls DT LOW (max 500ms timeout)
+  unsigned long start = millis();
+  while (digitalRead(PIN_DT) == HIGH) {
+    if (millis() - start > 500) return 0x7FFFFFFF; // Timeout sentinel
+    yield();
+  }
+
+  uint32_t value = 0;
+  // Critical section: prevent ESP32 FreeRTOS from pausing SCK HIGH (>60us = HX711 sleep!)
+  noInterrupts();
+  for (int i = 0; i < 24; i++) {
+    digitalWrite(PIN_SCK, HIGH);
+    delayMicroseconds(2);
+    value = (value << 1) | digitalRead(PIN_DT);
+    digitalWrite(PIN_SCK, LOW);
+    delayMicroseconds(2);
+  }
+  // 25th pulse sets Channel A, Gain 128 for next conversion
+  digitalWrite(PIN_SCK, HIGH);
+  delayMicroseconds(2);
+  digitalWrite(PIN_SCK, LOW);
+  delayMicroseconds(2);
+  interrupts();
+
+  // Sign-extend 24-bit two's complement to 32-bit signed long
+  if (value & 0x800000) {
+    value |= 0xFF000000;
+  }
+  return (long)value;
+}
+
+long readHX711Average(int samples = 10) {
+  long sum = 0;
+  int valid = 0;
+  for (int i = 0; i < samples; i++) {
+    long v = readHX711Raw();
+    if (v != 0x7FFFFFFF) {
+      sum += v;
+      valid++;
+    }
+    delay(5);
+  }
+  if (valid == 0) return 0x7FFFFFFF;
+  return sum / valid;
+}
 
 void setup() {
   Serial.begin(115200);
   delay(500);
-  Serial.println("\n=== PawPal Test 03: HX711 Load Cell Calibration ===");
+  Serial.println("\n=== PawPal ESP32-Safe HX711 Tester ===");
 
-  scale.begin(HX711_DT_PIN, HX711_SCK_PIN);
+  pinMode(PIN_DT, INPUT);
+  pinMode(PIN_SCK, OUTPUT);
 
-  Serial.println("Waiting for HX711...");
-  while (!scale.is_ready()) {
-    delay(100);
+  // Power-cycle reset the HX711 chip cleanly (>60us HIGH then LOW)
+  digitalWrite(PIN_SCK, HIGH);
+  delayMicroseconds(100);
+  digitalWrite(PIN_SCK, LOW);
+  delay(200);
+
+  Serial.print("Waiting for HX711...");
+  long first = readHX711Raw();
+  while (first == 0x7FFFFFFF) {
+    Serial.print(".");
+    delay(200);
+    first = readHX711Raw();
   }
+  Serial.println(" CONNECTED!");
 
-  scale.set_scale();
-  scale.tare();
-  Serial.println("Scale tared with empty bowl.");
-  Serial.println("Commands:");
-  Serial.println("  't'       -> Tare (zero) the scale");
-  Serial.println("  '<grams>' -> Place known weight and enter its grams (e.g., 100)");
+  // Discard first 3 settling readings, then tare
+  for (int i = 0; i < 3; i++) readHX711Raw();
+  tareOffset = readHX711Average(15);
+
+  Serial.print("Initial Tare Offset: ");
+  Serial.println(tareOffset);
+  Serial.println("Commands: 't' = zero | '<grams>' = calibrate (e.g. 190)\n");
 }
 
 void loop() {
@@ -50,37 +102,44 @@ void loop() {
     input.trim();
 
     if (input.equalsIgnoreCase("t")) {
-      scale.tare();
-      Serial.println(">> Tared!");
+      tareOffset = readHX711Average(15);
+      Serial.print("\n>>> ZEROED! New offset = ");
+      Serial.println(tareOffset);
     } else if (input.length() > 0) {
       float knownGrams = input.toFloat();
       if (knownGrams > 0.0) {
-        double rawAvg = scale.get_value(15); // Reading minus tare offset
-        calibrationFactor = rawAvg / knownGrams;
-        scale.set_scale(calibrationFactor);
-        isCalibrated = true;
-
-        Serial.println("----------------------------------------");
-        Serial.print("Known weight:       "); Serial.print(knownGrams); Serial.println(" g");
-        Serial.print("Raw average:        "); Serial.println(rawAvg, 2);
-        Serial.print("CALIBRATION_FACTOR: "); Serial.println(calibrationFactor, 4);
-        Serial.println("Save this CALIBRATION_FACTOR for PawPal!");
-        Serial.println("----------------------------------------");
+        long avg = readHX711Average(20);
+        if (avg != 0x7FFFFFFF) {
+          long diff = avg - tareOffset;
+          if (labs(diff) < 50) {
+            Serial.println("\n[!] Bar didn't flex enough! Hang arrow end off edge & point DOWN.\n");
+          } else {
+            calibrationFactor = (float)diff / knownGrams;
+            Serial.println("\n========================================");
+            Serial.print("Calibrated with:    "); Serial.print(knownGrams, 1); Serial.println(" g");
+            Serial.print("CALIBRATION_FACTOR: "); Serial.println(calibrationFactor, 4);
+            Serial.println("========================================\n");
+          }
+        }
       }
     }
   }
 
-  if (scale.is_ready()) {
-    if (isCalibrated) {
-      float grams = scale.get_units(5);
-      Serial.print("Weight: ");
-      Serial.print(grams, 1);
-      Serial.println(" g");
-    } else {
-      long raw = scale.get_value(5);
-      Serial.print("Raw (tared): ");
-      Serial.println(raw);
-    }
+  long adc = readHX711Average(5);
+  if (adc == 0x7FFFFFFF) {
+    Serial.println("[HX711] Timeout (DT stayed HIGH — check wiring)");
+  } else {
+    long tared = adc - tareOffset;
+    float grams = tared / calibrationFactor;
+    if (fabs(grams) < 0.8) grams = 0.0;
+
+    Serial.print("ADC: ");
+    Serial.print(adc);
+    Serial.print("  |  Tared: ");
+    Serial.print(tared);
+    Serial.print("  |  Weight: ");
+    Serial.print(grams, 1);
+    Serial.println(" g");
   }
-  delay(500);
+  delay(250);
 }

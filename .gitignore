@@ -6,6 +6,7 @@ build/
 
 # Large local training dataset & exported Edge Impulse zip
 dataset/
+dataset_v2/
 *.zip
 
 # Local machine launcher & temp files
