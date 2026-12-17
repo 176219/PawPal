@@ -1,5 +1,7 @@
 # Secrets (Wi-Fi & Telegram Bot credentials)
 pawpal_main/secrets.h
+pawpal_v3/secrets.h
+pawpal_v3/wifi_local.h
 
 # Arduino build artifacts
 build/

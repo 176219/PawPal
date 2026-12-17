@@ -1,5 +1,11 @@
 # PawPal — AI Smart Pet Feeder with Pet Recognition
 
+**v3 development** — Use [pawpal_v3](pawpal_v3/pawpal_v3.ino) and the
+[Phase 8 bench guide](docs/PHASE8.md). This reconstruction simulates one cat gate
+on main GPIO18. Dog and unknown detections cannot request a serving.
+The older instructions below describe legacy hardware and firmware. The legacy
+main sketch can physically move both servos, including during self-test.
+
 An Embedded Systems & IoT smart pet feeder powered by a dual-ESP32 architecture:
 - **ESP32-CAM (AI Thinker OV2640):** Runs an on-device **Edge Impulse** image classification model (`cat`, `dog`, `unknown`) and sends pet detections over UART (`9600` baud).
 - **NodeMCU ESP-32S (38-Pin Main Controller):** Controls the food chute servo (`SG90`), reads bowl weight (`HX711` load cell), monitors kibble level (`HC-SR04` ultrasonic) and water level, drives status LEDs + buzzer + OLED/LCD display, and sends/receives **Telegram Bot** alerts & remote commands.
