@@ -19,11 +19,14 @@ struct Camera {
   }
   void poll(const Feeder &f,uint32_t now,uint32_t nonce) {
     out[0]=0;
-    if(f.clearSamples>=3) attempted=false;
-    if(scanning && (!f.present(now) || f.waiting || now-start>=12000)) {
+    if(f.clearSamples>=clearNeeded) attempted=false;
+    // Keep inference alive across short echo gaps. Never feed on a stale echo.
+    if(scanning && (now-f.lastNear>=6*pingMs || f.waiting || now-start>=12000)) {
       fault=now-start>=12000;
+      if(!fault) attempted=false;
       if(!legacy) frame('X',out);
       scanning=false;
+      return;
     }
     if(!attempted && !f.locked && !f.waiting && f.present(now) && f.active==UNKNOWN) {
       attempted=scanning=true;

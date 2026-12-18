@@ -5,9 +5,11 @@
 enum Pet : uint8_t { CAT, DOG, UNKNOWN };
 enum Origin : uint8_t { SERIAL_CMD, CAMERA, TELEGRAM };
 struct Gate { int pin, closed, open; uint32_t hold; };
-constexpr Gate catGate = {18,0,90,1200};
+constexpr Gate catGate = {18,90,0,1200};
 constexpr uint32_t cooldown = 1800000;
-constexpr uint32_t travelMs = 400;
+constexpr uint32_t openingMs = 400, closingMs = 1000;
+constexpr uint32_t pingMs=70;
+constexpr uint8_t clearNeeded=10; // retain about 700 ms of clear readings
 struct Event { uint32_t ms; Pet pet; Origin source; };
 // Preserve the original saved layout. Slot 1 is historical only.
 struct Record {
@@ -26,7 +28,7 @@ struct Record {
 struct Feeder {
   Record record;
   bool locked=false, waiting=false, near=false, cooling=false;
-  uint32_t last=0, sampleAt=0, started=0;
+  uint32_t last=0, sampleAt=0, started=0, lastNear=0;
   uint8_t misses=0, clearSamples=0;
   Pet active=UNKNOWN;
   void restore(const Record &saved,uint32_t now) {
@@ -39,6 +41,7 @@ struct Feeder {
   void sample(int cm,uint32_t now) {
     sampleAt=now;
     near=cm>=2 && cm<=30;
+    if(near) lastNear=now;
     if(cm<2 || cm>400) {
       if(misses<3) misses++;
       clearSamples=0;
@@ -46,21 +49,21 @@ struct Feeder {
     }
     misses=0;
     if(cm<=35) clearSamples=0;
-    else if(clearSamples<3 && ++clearSamples==3) waiting=false;
+    else if(clearSamples<clearNeeded && ++clearSamples==clearNeeded) waiting=false;
   }
-  bool present(uint32_t now) const {return near && now-sampleAt<750;}
+  bool present(uint32_t now) const {return near && now-sampleAt<2*pingMs;}
   const char *phase(uint32_t now) const {
     if(active==UNKNOWN) return "IDLE";
     uint32_t elapsed=now-started;
-    if(elapsed<travelMs) return "OPENING";
-    return elapsed<travelMs+catGate.hold ? "HOLDING" : "CLOSING";
+    if(elapsed<openingMs) return "OPENING";
+    return elapsed<openingMs+catGate.hold ? "HOLDING" : "CLOSING";
   }
   void tick(uint32_t now) {
     if(now-sampleAt>=750) near=false;
     if(now-last>=cooldown) cooling=false;
-    if(active!=UNKNOWN && now-started>=2*travelMs+catGate.hold) active=UNKNOWN;
+    if(active!=UNKNOWN && now-started>=openingMs+catGate.hold+closingMs) active=UNKNOWN;
   }
-  const char *request(Pet p,Origin src,uint32_t now,bool (*save)(const Record&),bool refill=false) {
+  const char *request(Pet p,Origin src,uint32_t now,bool (*save)(const Record&),bool refill=false,bool bench=false) {
     tick(now);
     if(locked) return "storage fault, requests locked";
     if(p==DOG) return "cat food only, dog request ignored";
@@ -73,7 +76,7 @@ struct Feeder {
       if(g.closed<0 || g.closed>180 || g.open<0 || g.open>180 ||
          g.closed==g.open || !g.hold || g.hold>10000) return "invalid gate settings";
       if(!record.left[CAT]) return "estimated hopper empty";
-      if(cooling) return "30-minute cooldown active";
+      if(cooling && !(bench && (src==TELEGRAM || src==CAMERA))) return "30-minute cooldown active";
       if(src==CAMERA && !present(now)) return "no recent proximity reading";
       if(src==CAMERA && waiting) return "waiting for departure";
       next.left[CAT]--;

@@ -60,7 +60,7 @@ int main(){
   f.sample(18,4002);
   assert(!strcmp(f.request(CAT,CAMERA,4003,saveOK),"30-minute cooldown active"));
   assert(f.record.left[CAT]==9 && f.record.count==1);
-  for(int i=0;i<3;i++) f.sample(60,4010+i);
+  for(int i=0;i<clearNeeded;i++) f.sample(60,4010+i);
   assert(!f.waiting);
   f.request(CAT,SERIAL_CMD,4050,saveOK,true);
   f.request(CAT,SERIAL_CMD,4100,saveOK);
@@ -104,25 +104,30 @@ int main(){
   scan.poll(visit,10,99);
   visit.sample(-1,100);
   scan.poll(visit,100,100);
-  assert(!scan.scanning && scan.out[12]=='X');
+  assert(scan.scanning && !scan.out[0]);
+  visit.request(CAT,CAMERA,101,saveOK);
+  assert(visit.record.left[CAT]==10);
   visit.sample(15,200);
   scan.poll(visit,200,101);
-  assert(!scan.scanning);
-  for(int i=0;i<3;i++) {
-    visit.sample(50,300+i);
-    scan.poll(visit,300+i,102);
+  assert(scan.scanning && scan.id==99);
+  for(int i=0;i<clearNeeded;i++) {
+    visit.sample(50,270+i*pingMs);
+    scan.poll(visit,270+i*pingMs,102);
+    if(i==5) assert(!scan.scanning && scan.out[12]=='X');
   }
-  visit.sample(15,400);
-  scan.poll(visit,400,103);
+  visit.sample(15,1000);
+  scan.poll(visit,1000,103);
   assert(scan.scanning && scan.id==103);
-  visit.request(CAT,CAMERA,401,saveOK);
-  assert(!strcmp(visit.phase(402),"OPENING"));
-  assert(!strcmp(visit.phase(800),"OPENING"));
-  assert(!strcmp(visit.phase(801),"HOLDING"));
-  assert(!strcmp(visit.phase(2001),"CLOSING"));
-  visit.tick(2401);
-  assert(!strcmp(visit.phase(2401),"IDLE"));
-  visit.sample(14,401+cooldown);
-  assert(!strcmp(visit.request(CAT,CAMERA,401+cooldown,saveOK),"waiting for departure"));
+  visit.request(CAT,CAMERA,1001,saveOK);
+  assert(!strcmp(visit.phase(1002),"OPENING"));
+  assert(!strcmp(visit.phase(1400),"OPENING"));
+  assert(!strcmp(visit.phase(1401),"HOLDING"));
+  assert(!strcmp(visit.phase(2601),"CLOSING"));
+  visit.tick(3600);
+  assert(!strcmp(visit.phase(3600),"CLOSING"));
+  visit.tick(3601);
+  assert(!strcmp(visit.phase(3601),"IDLE"));
+  visit.sample(14,1001+cooldown);
+  assert(!strcmp(visit.request(CAT,CAMERA,1001+cooldown,saveOK),"waiting for departure"));
   puts("V3 cat-only simulation tests passed");
 }

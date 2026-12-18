@@ -28,8 +28,8 @@ struct CatServo {
   }
   void update(uint32_t now) {
     if(!attached || fault) return;
-    if(!closing && now-since>=travelMs+catGate.hold) move(true,now);
-    else if(closing && now-since>=travelMs) {
+    if(!closing && now-since>=openingMs+catGate.hold) move(true,now);
+    else if(closing && now-since>=closingMs) {
       if(!ledcDetach(catGate.pin)) {fault=true; armed=false; return;}
       attached=closing=false;
     }

@@ -1,6 +1,6 @@
 #pragma once
 #include "Feeder.h"
-String command(String cmd, Origin src);
+String command(String cmd, Origin src, int64_t sent=0);
 
 #if __has_include("wifi_local.h")
 #include "wifi_local.h"
@@ -37,7 +37,7 @@ inline void serviceNetwork() {
   if(!running || !xQueueReceive(incoming,&m,0)) return;
   double age=difftime(time(nullptr),m.sent);
   if(age<0 || age>30) {Serial.println("Stale command discarded");return;}
-  String reply=command(m.text,TELEGRAM);
+  String reply=command(m.text,TELEGRAM,m.sent);
   Serial.println(reply);
   notifyBot(reply);
 }
