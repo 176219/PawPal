@@ -55,7 +55,7 @@ inline void botWorker(void *) {
   configTime(0,0,"pool.ntp.org","time.google.com");
   uint32_t retry=millis();
   for(;;) {
-    delay(1200);
+    delay(500);
     if(WiFi.status()!=WL_CONNECTED) {
       botOnline=false;
       if(millis()-retry>=30000) {retry=millis(); WiFi.reconnect();}
@@ -68,7 +68,8 @@ inline void botWorker(void *) {
     if(n<0) botOnline=false;
     for(int i=0;i<n;i++) {
       const auto &msg=bot.messages[i];
-      if(msg.chat_id!=CHAT_ID || msg.text.length()>40 || !msg.text.startsWith("/")) continue;
+      if(msg.chat_id!=CHAT_ID || msg.from_id!=CHAT_ID || msg.type!="message" ||
+         msg.text.length()>40 || !msg.text.startsWith("/")) continue;
       botOnline=true;
       msg.text.toCharArray(m.text,sizeof m.text);
       m.sent=msg.date.toInt();

@@ -37,11 +37,57 @@ String warnings() {
 static int64_t benchSince=0;
 static uint32_t benchStart=0;
 static bool cameraOnce=false;
+static bool rejected=false;
+static uint32_t rejectedAt=0;
+static int64_t demoSent=0;
+void stopFeeding(uint32_t now) {
+  cameraOnce=false;
+  benchSince=0;
+  motor.armed=false;
+  if(camera.scanning && !camera.legacy) {
+    camera.frame('X',camera.out);
+    Serial2.println(camera.out);
+  }
+  camera.scanning=false;
+  if(motor.attached && !motor.closing) motor.move(true,now);
+}
+void expireDemo(uint32_t now) {
+  if(!feeder.expired(now)) return;
+  feeder.demo=false;
+  stopFeeding(now);
+  notifyBot("Demo ended after 15 minutes. Disarmed.");
+}
 String command(String cmd,Origin src,int64_t sent) {
   cmd.trim();
   cmd.toLowerCase();
   if(cmd.startsWith("/")) cmd.remove(0,1);
   uint32_t now=millis();
+  expireDemo(now);
+  bool remote=src==TELEGRAM;
+  if(cmd=="start" || cmd=="help")
+    return "/demo_on /arm /feed_cat /disarm /demo_off\n/status /history /water /faults /calibration /selftest /refill_cat\nDemo lasts 15 min. Clear the sensor before /arm. /refill_cat sets the estimate to 10.";
+  if(cmd=="water") return String(water<800?"Low or missing probe: ":"Water OK: ")+water;
+  if(motorBuild && (remote || src==SERIAL_CMD) && (cmd=="disarm" || cmd=="demo_off")) {
+    stopFeeding(now);
+    if(cmd=="demo_off") feeder.demo=false;
+    if(motor.fault) return "Disarmed. Check gate output fault.";
+    return feeder.demo?"Disarmed. Demo still active.":"Disarmed. Normal mode.";
+  }
+  if(remote && (cmd=="arm" || cmd=="demo_on" || cmd=="feed_cat" || cmd=="cat" || cmd=="refill_cat")) {
+    if(!sent || difftime(time(nullptr),sent)>10) return "Old command ignored. Send again.";
+    if(cmd=="demo_on") {
+      if(feeder.demo) return "Demo already active. Check /status.";
+      if(motor.attached || feeder.active!=UNKNOWN || testing) return "Busy";
+      stopFeeding(now);
+      feeder.demo=true;
+      feeder.demoStart=now;
+      demoSent=sent;
+      return "Demo on for 15 min. Disarmed. Clear sensor and send /arm for camera and /feed_cat. Cooldown 15 s.";
+    }
+    if(cmd=="arm" && !feeder.demo) return "Send /demo_on first.";
+    if(feeder.demo && sent<=demoSent) return "Send a fresh command after /demo_on.";
+  }
+  if(feeder.demo && (cmd=="bench_once" || cmd=="camera_once")) return "Use /arm in demo mode.";
   if(cameraOnce && (now-benchStart>=90000 || cmd=="disarm" || cmd=="arm")) cameraOnce=false;
   if(benchSince && (now-benchStart>=150000 || cmd=="disarm" || cmd=="arm")) benchSince=0;
   if(motorBuild && src==SERIAL_CMD && cmd=="camera_once") {
@@ -60,7 +106,6 @@ String command(String cmd,Origin src,int64_t sent) {
     benchStart=now;
     return "Telegram test ready for 150 seconds";
   }
-  if(cmd=="disarm" && src==TELEGRAM && !motor.armed) return "Test cancelled. Disarmed";
   if(cmd=="status") {
     String s=String(modeLabel)+(testing?"SELF-TEST":feeder.phase(now));
     if(motorBuild) s+=motor.fault?" OUTPUT FAULT":motor.armed?" ARMED":" DISARMED";
@@ -70,6 +115,11 @@ String command(String cmd,Origin src,int64_t sent) {
     s+=" | "+(distanceCm<0?String("No echo"):String(distanceCm)+" cm");
     s+=" | water "+String(water)+" | camera ";
     s+=camera.scanning?(camera.ack||camera.legacy?"scanning":"waiting for ACK"):(camera.fault?"error":"idle");
+    if(feeder.demo) {
+      s+=" | demo "+String((demoDuration-(now-feeder.demoStart)+999)/1000)+"s left";
+      s+=" | cooldown "+String((feeder.remaining(now)+999)/1000)+"s";
+      if(feeder.waiting) s+=" | waiting for departure";
+    }
     return s+" | "+networkStatus();
   }
   if(cmd=="faults") return warnings()+" | "+networkStatus();
@@ -88,12 +138,7 @@ String command(String cmd,Origin src,int64_t sent) {
     s+="\nCAT GPIO"+String(g.pin)+" closed "+g.closed+" open "+g.open+" opening "+openingMs+" hold "+g.hold+" closing "+closingMs+" ms";
     return s;
   }
-  if(motorBuild && src==SERIAL_CMD) {
-    if(cmd=="disarm") {
-      motor.armed=false;
-      if(motor.attached && !motor.closing) motor.move(true,now);
-      return motor.fault?"Output fault. Check gate":"Disarmed. Check gate";
-    }
+  if(motorBuild && (src==SERIAL_CMD || (remote && feeder.demo && cmd=="arm"))) {
     if(cmd=="arm" || cmd=="check_closed" || cmd=="check_open") {
       if(motor.fault || feeder.locked) return "Fault. Check hardware";
       if(testing || camera.scanning || motor.attached || feeder.active!=UNKNOWN) return "Busy";
@@ -107,7 +152,7 @@ String command(String cmd,Origin src,int64_t sent) {
       return cmd=="check_closed"?"Close requested":"Open then close requested";
     }
   }
-  if(cmd=="selftest" && src==SERIAL_CMD) {
+  if(cmd=="selftest" && (src==SERIAL_CMD || (remote && feeder.demo))) {
     if(testing || feeder.active!=UNKNOWN || camera.scanning || motor.attached || motor.armed) return "Busy";
     testing=true;
     testStart=now;
@@ -118,13 +163,14 @@ String command(String cmd,Origin src,int64_t sent) {
   if(cmd=="dog" || cmd=="feed_dog" || cmd=="refill_dog") p=DOG;
   else if(cmd=="unknown") p=UNKNOWN;
   else if(cmd!="cat" && cmd!="feed_cat" && cmd!="refill_cat")
-    return String(modeLabel)+"/status /history /faults /feed_cat /refill_cat /calibration";
+    return "Send /help for commands.";
   if(testing) return "Self-test busy";
   if(feeder.active!=UNKNOWN || motor.attached) return "Gate busy";
   bool bench=benchSince && src==TELEGRAM && cmd=="feed_cat" && sent>benchSince &&
              difftime(time(nullptr),sent)<=10 && !motor.armed;
   if(motorBuild && p==CAT) {
     if(motor.fault) return "Servo fault";
+    if(feeder.demo && remote && !refill && feeder.waiting) return "Clear the sensor before another feed.";
     bool cameraTest=cameraOnce && src==CAMERA && cmd=="cat" && !motor.armed;
     if(!refill && !motor.armed && !bench && !cameraTest) return "Disarmed";
     if(bench) {
@@ -162,6 +208,11 @@ void readLine(Stream &port,bool fromCamera) {
         const bool pending=camera.scanning, acknowledged=camera.ack;
         const uint32_t received=millis();
         Pet p=camera.receive(line,received);
+        if(pending && !camera.scanning && p!=CAT && !camera.fault) {
+          rejected=true;
+          rejectedAt=received;
+          if(feeder.demo && p==UNKNOWN) notifyBot("Unknown. No feed. Move away and try again.");
+        }
         if(pending && (!camera.scanning || (!acknowledged && camera.ack)))
           Serial.printf("[SCAN] %s %lu ms\n",camera.scanning?"ACK":camera.fault?"error":labels[p],(unsigned long)(received-camera.start));
         if(p!=UNKNOWN) {
@@ -201,6 +252,7 @@ void loop() {
   uint32_t now=millis();
   motor.update(now);
   feeder.tick(now);
+  expireDemo(now);
   if(now-measured>=pingMs) {
     measured=now;
     digitalWrite(trig,HIGH);
@@ -225,10 +277,15 @@ void loop() {
   readLine(Serial,false);
   serviceNetwork();
   if(ledsWired) {
-    digitalWrite(green,testing?elapsed<2000:feeder.active!=UNKNOWN);
+    const uint32_t sinceReject=millis()-rejectedAt;
+    if(sinceReject>=800) rejected=false;
+    bool flash=rejected && (sinceReject<160 || (sinceReject>=320 && sinceReject<480));
+    bool warning=water<800 || feeder.locked || feeder.misses>=3 || camera.fault ||
+                 motor.fault || feeder.record.left[CAT]<=2;
+    digitalWrite(green,testing?elapsed<2000:(feeder.active!=UNKNOWN ||
+      (feeder.demo && camera.scanning && (now-camera.start)%900<450)));
     digitalWrite(red,testing?(elapsed>=2250 && elapsed<4250):
-      (water<800 || feeder.locked || feeder.misses>=3 || camera.fault ||
-       feeder.record.left[CAT]<=2));
+      (feeder.demo && rejected?flash:warning));
   }
   if(buzzerWired) digitalWrite(buzzer,testing && elapsed>=700 && elapsed<1100);
   if(now-warned>=5000) {

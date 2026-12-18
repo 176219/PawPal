@@ -7,6 +7,7 @@ enum Origin : uint8_t { SERIAL_CMD, CAMERA, TELEGRAM };
 struct Gate { int pin, closed, open; uint32_t hold; };
 constexpr Gate catGate = {18,90,0,1200};
 constexpr uint32_t cooldown = 1800000;
+constexpr uint32_t demoCooldown=15000, demoDuration=15*60*1000UL;
 constexpr uint32_t openingMs = 400, closingMs = 1000;
 constexpr uint32_t pingMs=70;
 constexpr uint8_t clearNeeded=10; // retain about 700 ms of clear readings
@@ -26,6 +27,13 @@ struct Record {
 };
 
 struct Feeder {
+  bool demo=false;
+  uint32_t demoStart=0;
+  bool expired(uint32_t now) const {return demo && now-demoStart>=demoDuration;}
+  uint32_t remaining(uint32_t now) const {
+    uint32_t limit=demo && !expired(now)?demoCooldown:cooldown;
+    return cooling && now-last<limit?limit-(now-last):0;
+  }
   Record record;
   bool locked=false, waiting=false, near=false, cooling=false;
   uint32_t last=0, sampleAt=0, started=0, lastNear=0;
@@ -76,7 +84,8 @@ struct Feeder {
       if(g.closed<0 || g.closed>180 || g.open<0 || g.open>180 ||
          g.closed==g.open || !g.hold || g.hold>10000) return "invalid gate settings";
       if(!record.left[CAT]) return "estimated hopper empty";
-      if(cooling && !(bench && (src==TELEGRAM || src==CAMERA))) return "30-minute cooldown active";
+      if(remaining(now) && !(bench && !demo && (src==TELEGRAM || src==CAMERA)))
+        return demo && !expired(now)?"15-second cooldown active":"30-minute cooldown active";
       if(src==CAMERA && !present(now)) return "no recent proximity reading";
       if(src==CAMERA && waiting) return "waiting for departure";
       next.left[CAT]--;
